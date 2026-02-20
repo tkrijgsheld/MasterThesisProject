@@ -1,0 +1,127 @@
+<mujoco model="left_shadow_hand scene">
+  <include file="left_hand.xml" />
+  <include file="right_hand.xml" />
+  <include file="/home/theo/ros2_ws/src/manus_ros2/client_scripts/mujoco_menagerie/realsense_d435i/d435i.xml"/>
+
+  <statistic extent="0.3" center="0.3 0 0" />
+
+  <visual>
+    <rgba haze="0.15 0.25 0.35 1" />
+    <quality shadowsize="8192" />
+    <global azimuth="220" elevation="-30" />
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+      height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+      rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+      reflectance="0.2" />
+
+    <material name="black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1" />
+    <light pos="0.3 0 1.5" dir="0 0 -1" directional="true" />
+    <geom name="floor" pos="0 0 -0.1" size="0 0 0.05" type="plane" material="groundplane" />
+    <body name="longPillar" pos="-0.1 0.3 0.2">
+      <freejoint />
+      <geom type="box" size="0.02 0.02 0.2" rgba="0.5 0.7 0.5 1" condim="6" priority="1"
+        density="500" friction="1.0 0.01 0.003" solref="0.01 1" solimp="0.9 0.95 0.001 0.5 2" />
+    </body>
+
+    <body name="lh_worldArucoMarkerFrame" pos="0 0 0" quat="1 0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body name="rh_worldArucoMarkerFrame" pos="0 0 0" quat="1 0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+
+    <body mocap="true" name="mocap_lh_thumb" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_lh_first" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_lh_middle" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_lh_ring" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_lh_little" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_lh_forearm" pos="0 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+
+    <body mocap="true" name="mocap_rh_thumb" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_rh_first" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_rh_middle" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_rh_ring" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_rh_little" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+    <body mocap="true" name="mocap_rh_forearm" pos="0.5 0 0">
+      <site pos="0 0 0.005" size="0.003 0.003 0.01" type="box" rgba="0 0 1 1" />
+      <site pos="0 0.005 0" size="0.003 0.01 0.003" type="box" rgba="0 1 0 1" />
+      <site pos="0.005 0 0" size="0.01 0.003 0.003" type="box" rgba="1 0 0 1" />
+    </body>
+  </worldbody>
+
+  <equality>
+    <weld name="weld_lh_thumb" body1="mocap_lh_thumb" body2="lh_thtip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_lh_first" body1="mocap_lh_first" body2="lh_fftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_lh_middle" body1="mocap_lh_middle" body2="lh_mftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_lh_ring" body1="mocap_lh_ring" body2="lh_rftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_lh_little" body1="mocap_lh_little" body2="lh_lftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_lh_forearm" body1="mocap_lh_forearm" body2="lh_forearm" relpose="0 0 0 1 0 0 0" solref="0.01 1" solimp="0.9 0.95 0.001 0.5 2"/>
+
+    <weld name="weld_rh_thumb" body1="mocap_rh_thumb" body2="rh_thtip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_rh_first" body1="mocap_rh_first" body2="rh_fftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_rh_middle" body1="mocap_rh_middle" body2="rh_mftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_rh_ring" body1="mocap_rh_ring" body2="rh_rftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_rh_little" body1="mocap_rh_little" body2="rh_lftip" relpose="0 0 0 0.5 0.5 0.5 0.5" />
+    <weld name="weld_rh_forearm" body1="mocap_rh_forearm" body2="rh_forearm" relpose="0 0 0 1 0 0 0" solref="0.01 1" solimp="0.9 0.95 0.001 1"/>
+  </equality>
+</mujoco>
